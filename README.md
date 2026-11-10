@@ -1,6 +1,6 @@
 # 语言点翻译材料制作（E.D. STUDIO）
 
-> Tests, Words and Phrases Translation Skill — 把英语试卷 / 外刊精读 `.docx` 里的**粗体英文语言点**，一键产出 **背诵版 + 默写版** 两份 Word 文档。
+> 把英语试卷 / 外刊精读 `.docx` 里的**粗体英文语言点**做成两套教学材料，并把同一批词块迁移到高考应用文写作，形成可归因、可统计的 A→B 闭环。
 
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -8,110 +8,118 @@
 
 ---
 
-## 这是什么
-
-给一份含粗体语言点的 Word 试卷（套卷 / 限时训练 / 外刊精读语篇），自动生成：
-
-| 文档 | 版式 | 用途 |
-|---|---|---|
-| **背诵版** | `中文(含词性)` ｜ `英文` 两列 | 学生背记、老师核对 |
-| **默写版** | `中文宽列` ｜ `空白` 三列 | 学生默写英文 |
-
-两者**同目录生成**，篇目结构一致：
+## 双环节闭环
 
 ```
-阅读 B 篇                    ← 篇头（合并行）
-【文本话题】：……             ← 描述性主题句（概括本文讲什么）
-【文本体裁】：记叙文
-  挤满；充满                    ← 中文释义（单词类带 [词性]）
-  be packed with               ← 英文（已还原为基本形式）
+真实试卷 .docx（粗体英文）
+   │
+   ├── A 环节 · 挖空翻译 ──► 背诵版.docx（中｜英） + 默写版.docx（中｜空）
+   │                              │
+   │                              └──► export_targets() ──► targets.json
+   │                                     Cxx + 中文 + 功能 + 语境 + 还原槽位
+   └── B 环节 · 应用文写作运用 ◄──────────────┘
+          spec 驱动 → 学生版（Part A—F） + 教师版（红粗体答案）
+                    → answer_key.json + 生成与校验说明.md
+                    → count_usage.py --targets --practice（按 Cxx 归因）
 ```
+
+**A 解决「见词知义、写得出来」；B 解决「主动调用、用对语境」。**
+两环节共用 `targets.json` 的稳定 ID，写作命中可逐条归因回 A 环节的具体语言点。
 
 ---
 
 ## 核心特性
 
-### 1️⃣ 固定搭配标准化（Collocation Normalization）
+### A 环节
+- **固定搭配标准化**：`is packed with → be packed with`、`caters to all tastes → cater to all tastes`；be / have / 三单 / 过去分词还原，非谓语保留，整句守卫防误伤。
+- **词性标注**：单词类方括号前置 `[n.]/[v.]/[adj.]/[adv.]`，一词多性全列；短语不标。
+- **细化文本话题 + 体裁**：每篇目写描述性主题句，不用「社会现象」这类笼统词。
+- **0 待译**：离线词典 + Agent 精校，确定性生成。
+- **完整句分流**：外刊精读源含整句加粗时，文末另出【句子翻译】板块（背诵版附原句、默写版留 2 行空行）。
+- **稳定词块 ID**：`export_targets()` 按英文归一化键合并，旧 Cxx 与教师精校字段永不覆盖。
 
-把粗体内容的**表面时态 / 人称形式**还原为**词组基本形式**：
+### B 环节
+- **spec 驱动**：一份 `practices/NN_标题.json` 定义一个练习，换篇目不用改代码。
+- **规格断言**：正文严格三段、110—130 词、挖空全覆盖、教师版答案齐备，任一不满足即阻断。
+- **功能挖空**：按段位绑定功能（引出／表态／衔接／依据／措施／风险／升华），不是按原文顺序堆砌。
+- **只统计 Part E**：Part D 支架填空是控制性产出，不计主动调用。
+- **槽位还原**：`{BE}/{OBJ}/{POSS}/{ONESELF}` 记录「词块原貌 → 本语境还原」，直击 `at its heart be → is` 这类高频错点。
+- **答案键 + 校验报告**：机器可读的 Cxx→答案→槽位→判定，以及可复核的规格证据。
 
-| 原文表面形式 | 输出基本形式 |
-|---|---|
-| `is packed with` | `be packed with` |
-| `caters to all tastes` | `cater to all tastes` |
-| `came to believe` | `come to believe` |
-| `lost all faith in` | `lose all faith in` |
-| `weathered the storm` | `weather the storm` |
-| `is characterized by` | `be characterized by` |
-| `aim to do` / `contribute to doing` | ✅ 非谓语形式完整保留 |
-
-- **be 动词**任意位置 → `be`
-- **have/has/had**：助动词 → 还原后继动词原形或 `be`；实义 → `have`
-- 三单 / 过去式 / 过去分词 → 原形
-- 开头被动分词 → 补 `be`
-- **绝不误伤**名词（`stories`）、形容词（`naive`）、短语（`purely for`）
-- **整句守卫**：含句末标点的完整句跳过还原，句子结构不被破坏
-
-### 2️⃣ 词性标注
-
-- 单词类条目：中文释义前**方括号前置**词性，`[n.] / [v.] / [adj.] / [adv.] / [prep.]`
-- **一词多性全部列出**：`[v.] 促使；导致 [adj.] 迅速的；及时的 [n.] 提示`
-- **短语 / 搭配不标词性**（它们不是单词）
-
-### 3️⃣ 细化文本话题 + 体裁
-
-每篇目必须有**描述性主题句**（概括本文讲什么），而非笼统类别词：
-
-| ❌ 笼统 | ✅ 细化 |
-|---|---|
-| 社会现象 | 剖析「独处美学」的社交媒体叙事如何遮蔽真实孤独 |
-| 文化与传统 | 爆米花与电影绑定关系的百年历史渊源及其在大萧条中的演变 |
-
-体裁：应用文 / 记叙文 / 说明文 / 议论文。
-
-### 4️⃣ 0 待译
-
-纯英文源（无双语词对）通过**离线精选词典** `TRANSLATIONS` + 权威词性词典 `_POS` 确定性生成，绝不留 `【待译】`。
+### 统计
+- `count_usage.py --targets targets.json --practice 01` 按练习的目标 ID 统计，xlsx 带「目标ID／含槽位词块／功能」列。
+- 兼容旧路径：不传 `--targets` 时仍从背诵版 docx 读全部词条。
+- 判定规则与 B 模块的 `judge()` 有 150 例契约对拍测试。
 
 ---
 
-## 安装与使用
-
-### 作为 WorkBuddy 技能使用
+## 安装
 
 ```bash
-# 复制到技能目录
+# 作为 WorkBuddy 技能
 cp -r "tests-words-and-phrases-translation-skill-E.D.-STUDIO" ~/.workbuddy/skills/
+
+# Python 依赖
+pip install python-docx requests openpyxl
 ```
 
-然后在 WorkBuddy 中说：「用语言点翻译材料制作技能处理这个 .docx」。
+---
 
-### 作为 Python 库使用
+## 快速开始
 
-```bash
-pip install python-docx requests
-```
+### A：双轨材料 + 共享词块清单
 
 ```python
-from cloze_core import process_docx_bytes_two
+import sys
+sys.path.insert(0, 'references')
+from cloze_core import process_docx_bytes_two, _group_translations, export_targets, write_targets_json
 
 data = open('试题.docx', 'rb').read()
-
 section_meta = {
     'A': {'topic': '伦敦 2026 年度精选戏剧演出指南', 'genre': '应用文'},
     'B': {'topic': '作者回忆童年经济拮据的圣诞节', 'genre': '记叙文'},
 }
-
-recite, dictate = process_docx_bytes_two(data, base='套卷语言点', section_meta=section_meta)
-
+# 有整句时传入 sentences（推荐二元组写法，保证 0 待译）
+sentences = {'A': [('Life is too short to let ideas stagnate.', '人生苦短，不能让想法停滞。')]}
+recite, dictate = process_docx_bytes_two(data, base='套卷语言点',
+                                         section_meta=section_meta, sentences=sentences)
 open('套卷语言点背诵版.docx', 'wb').write(recite)
 open('套卷语言点默写版.docx', 'wb').write(dictate)
+
+# 把 A 的词块并入共享清单（旧 ID 与精校字段自动保留）
+old = __import__('json').load(open('references/targets.json', encoding='utf-8'))
+merged = export_targets(_group_translations(data), existing=old,
+                        paper='套卷', source_docx='试题.docx')
+write_targets_json(merged, 'references/targets.json')
 ```
 
-### CLI
+### B：一键双版练习
 
 ```bash
-python references/cloze_core.py 输入.docx 输出.docx
+# 先校验规格
+python3 references/appwriting_core.py \
+  --spec references/practices/01_网络安全建议信.json \
+  --targets references/targets.json --out ./out --validate-only
+
+# 再生成双版 + 答案键 + 校验报告
+python3 references/appwriting_core.py \
+  --spec references/practices/01_网络安全建议信.json \
+  --targets references/targets.json --out ./out
+```
+
+输出：
+```
+out/应用文改写练习_01_网络安全建议信_学生版.docx
+out/应用文改写练习_01_网络安全建议信_教师版.docx
+out/应用文改写练习_01_网络安全建议信_answer_key.json
+out/应用文改写练习_01_网络安全建议信_生成与校验说明.md
+```
+
+### 统计写作调用
+
+```bash
+python3 references/count_usage.py <作文目录> references/targets.json ./usage.xlsx \
+    --targets references/targets.json --practice 01
 ```
 
 ---
@@ -120,49 +128,59 @@ python references/cloze_core.py 输入.docx 输出.docx
 
 ```
 .
-├── SKILL.md                    # 技能说明（完整规则与验收标准）
-├── README.md                   # 本文件
-├── LICENSE                     # MIT
-├── requirements.txt            # 依赖
-└── references/
-    └── cloze_core.py           # 核心引擎（提取 → 标准化 → 建文档）
+├── SKILL.md                       # 技能规则（A + B + 闭环 + 验收）
+├── README.md
+├── LICENSE / requirements.txt
+├── references/
+│   ├── cloze_core.py              # A 引擎 + export_targets()
+│   ├── appwriting_core.py         # B 引擎（spec 驱动）
+│   ├── targets.json               # A/B 唯一词块源（Cxx）
+│   ├── practices/                 # 每次 B 练习的规格
+│   │   └── 01_网络安全建议信.json
+│   ├── count_usage.py             # 命中统计（支持 --targets / --practice）
+│   ├── matparse.py / synonyms.txt
+│   ├── cloze_app.html / cloze_web_v3.py   # A 的本地 Web 交互层
+│   └── requirements.txt
+└── tests/
+    ├── _baseline_cloze_core.py    # b4c6f40 基线引擎
+    ├── regress_engine.py          # A 回归：31 项
+    └── test_b_module.py           # B 回归 + 契约对拍：48 项
 ```
-
----
 
 ## 核心 API
 
-| 函数 | 作用 |
+| 函数 / 命令 | 作用 |
 |---|---|
-| `process_docx_bytes_two(input_bytes, base='', section_meta=None)` | 一键产出 `(背诵版, 默写版)` 字节流 |
-| `_collect_translations(input_bytes)` | 从粗体提取 `(en, cn, section, pos)` |
-| `_build_recite_docx(sections, title, section_meta)` | 构建背诵版 |
-| `_build_dictate_docx(sections, title, section_meta)` | 构建默写版 |
-| `normalize_collocation(s)` | 固定搭配标准化（基本形式还原） |
-| `apply_pos(en, cn)` | 词性标注（方括号前置） |
-| `strip_paren_glosses(s)` | 去掉内嵌中文括号 |
-
----
+| `process_docx_bytes_two(..., sentences=None, keep_raw=None)` | A：一键产出 `(背诵版, 默写版)` |
+| `_collect_translations` / `_group_translations` | 粗体词对提取与分篇 |
+| `export_targets` / `write_targets_json` | A→B 共享清单合并与落盘 |
+| `appwriting_core.generate(spec, targets, out)` | B：一键双版 + 答案键 + 校验报告 |
+| `appwriting_core.validate(spec, targets)` | B：规格断言，失败即阻断 |
+| `appwriting_core.judge(target_en, student_text)` | 判定一处命中（与 count_usage.py 同规则） |
+| `count_usage.py --targets ... --practice NN` | 按 Cxx 归因统计 |
 
 ## 排版规范
 
-- 中文 **华文楷体** / 英文 **Times New Roman**
-- 字号 **10.5 pt**，行距 **1.5 倍**
-- 默写版留白区域供学生书写
+中文 **华文楷体** / 英文 **Times New Roman**，**10.5 pt**，**1.5 倍行距**；A4；标题只用加粗区分层级。
 
 ---
 
-## 验收标准
+## 回归测试
 
-- [ ] 双文档已产出，命名正确（无「语言点语言点」重复）
-- [ ] 0 个 `【待译】`
-- [ ] 每个篇目【文本话题】为描述性主题句、【文本体裁】非空
-- [ ] 单词类条目全部带 `[词性]`，一词多性全列出；短语不标词性
-- [ ] 默写版英文列全空白
-- [ ] 非整句粗体英文已还原为基本形式
-- [ ] 字体 / 字号 / 行距符合规范
+```bash
+python3 tests/regress_engine.py   # A：默认路径逐 zip 部件零差异；完整句分流；未夹带误传词库
+python3 tests/test_b_module.py    # B：校验阻断、判定契约、稳定 ID、端到端、数据红线
+```
 
----
+A 的回归用 `git show` 之外的基线副本与当前引擎对拍，把网络翻译替换为确定性桩；
+比较的是 docx **逐 zip 部件内容**（排除 python-docx 每次保存写入的容器时间戳噪声）。
+
+## 数据口径
+
+- 词块本体来自真实试卷与背诵版，可逐条核查；**学生表现数据不随本仓库产出**。
+- `targets.json` 显式声明 `statistics_status`：未回收真实批改前一律「设计样例推演（待真实批改回收）」。
+- B 模块生成的教师版刻意不写死机会数／任务次数，避免把推演值固化进模板。
+- 赛事红线：严禁虚构、造假；不把预期成效当成事实。学生习作去标识（S01…），原件留档。
 
 ## License
 

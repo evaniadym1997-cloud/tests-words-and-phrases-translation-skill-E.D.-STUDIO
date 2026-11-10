@@ -16,6 +16,8 @@ from docx.oxml import OxmlElement
 import re
 import requests
 import io
+import json
+from datetime import datetime
 
 # ── 翻译 ────────────────────────────────────────────────────────────────────
 # 本地词典：API 失败/限流时的兜底，优先命中避免依赖网络
@@ -308,6 +310,18 @@ def _contains_cjk(text):
     """判断字符串是否含有中日韩字符（用于区分英文词块与中文释义）。"""
     return has_chinese(text)
 
+
+def _cjk_dominant(text):
+    """判断字符串是否「中文占优」——用于区分「纯中文词块」与「英文句 + 内嵌中文括号」。
+
+    英文句中内嵌中文注释（如 "stagnate (停止); now's …"）含 CJK 但字母占绝大多数，
+    若按纯中文词块处理会把英文原文直接当作中文释义，导致翻译失败。
+    """
+    t = text or ''
+    n_cjk = sum(1 for c in t if '\u4e00' <= c <= '\u9fff')
+    n_lat = sum(1 for c in t if c.isascii() and c.isalpha())
+    return n_cjk > n_lat
+
 # ── 固定搭配标准化（Collocation Normalization）─────────────────────────────────
 # 规则（用户明确）：将粗体词块的表面时态/人称形式还原为「词组基本形式」。
 #   1) 谓语时态还原：一般过去时 / 三单 / 完成时 → 动词原形（played→play, contributes→contribute, has contributed→contribute）
@@ -318,7 +332,11 @@ _PAREN_GLOSS = re.compile(r'[（(][^）)]*[\u4e00-\u9fff][^）)]*[）)]')
 
 def strip_paren_glosses(s):
     """去掉英文词块里内嵌的中文释义括号，如 an interwoven tapestry (织锦) of → an interwoven tapestry of"""
-    return re.sub(r'\s+', ' ', _PAREN_GLOSS.sub(' ', s)).strip()
+    t = re.sub(r'\s+', ' ', _PAREN_GLOSS.sub(' ', s)).strip()
+    # 括号替换为空格后会留下「标点前空格」（如 stagnate (停止); → stagnate ;），清理之。
+    # 注意：必须保护省略号「...」——warn ... against / live closely with ... but
+    # 这类占位省略号前的空格是词块本身的组成部分，删掉会改变词条形态。
+    return re.sub(r'\s+([,;:!?]|\.(?!\.))', r'\1', t)
 
 # 已知动词「表面形式 → 原形」映射（只还原确知为动词的词，绝不误伤名词如 stories）
 _VERB_BASE = {
@@ -857,16 +875,19 @@ def _collect_translations(input_bytes):
                     cn = cn_hint
                     pos = get_pos(en) if is_single_word(en) else None
                     translation_list.append((en, cn, current_section, pos))
-                elif _contains_cjk(en):
+                elif _contains_cjk(en) and _cjk_dominant(en):
                     # 纯中文粗体词块：需给出英文
                     cn = en
                     en_trans = translate_zh_en(en)
                     translation_list.append((en_trans or en, cn, current_section, None))
                 else:
-                    # 纯英文粗体词块：译中文（有道 + MyMemory 兜底）
-                    cn = translate(en)
-                    pos = get_pos(en) if is_single_word(en) else None
-                    translation_list.append((en, cn, current_section, pos))
+                    # 纯英文粗体词块（可含内嵌中文注释）：译中文（有道 + MyMemory 兜底）
+                    # 内嵌中文括号（如 "stagnate (停止)"）会令整句翻译失败，
+                    # 故先剥离括号，条目英文亦以剥离后的纯英文为准。
+                    en_src = strip_paren_glosses(en) if _contains_cjk(en) else en
+                    cn = translate(en_src)
+                    pos = get_pos(en_src) if is_single_word(en_src) else None
+                    translation_list.append((en_src, cn, current_section, pos))
                 i = j
             else:
                 i += 1
@@ -1116,7 +1137,85 @@ def _derive_base(name):
     return base
 
 
-def _build_recite_docx(sections, title='语言点背诵版', section_meta=None):
+# ── 【句子翻译】板块 ─────────────────────────────────────────────────────────
+# 完整句（含主语+限定动词、能独立成句的粗体内容）不进入语言点表格，
+# 统一在文档末尾以编号列表呈现：背诵版附英文原句，默写版留 2 行 1.5 倍行距空行。
+# 英文原句不做固定搭配标准化，保持原貌。
+_SENTENCE_ORDER = ['A', 'B', 'C', 'D', '七选五', '完形填空', '语法填空']
+
+
+def _iter_sentence_items(sentences):
+    """归一化 sentences → [(篇目, 英文原句, 中文译文或 None)]。
+
+    接受两种写法，便于「0 待译」：
+      · {篇目: ['英文原句', ...]}                 → 由 translate() 现译
+      · {篇目: [('英文原句', '中文译文'), ...]}   → 直接用精校译文（推荐）
+    """
+    if not sentences:
+        return []
+    ordered = []
+    for sec in _SENTENCE_ORDER:
+        for item in sentences.get(sec, []) or []:
+            ordered.append((sec, item))
+    for sec, items in sentences.items():
+        if sec not in _SENTENCE_ORDER:
+            for item in items or []:
+                ordered.append((sec, item))
+    out = []
+    for sec, item in ordered:
+        if isinstance(item, (tuple, list)) and len(item) >= 2:
+            out.append((sec, str(item[0]), item[1]))
+        else:
+            out.append((sec, str(item), None))
+    return out
+
+
+def _sentence_keys(sentences):
+    """完整句集合（小写去空白），用于从语言点表格中剔除重复条目。"""
+    return set(en.strip().lower() for _sec, en, _cn in _iter_sentence_items(sentences))
+
+
+def _build_sentence_section(doc, sentences, is_recite=True):
+    """在文档末尾追加【句子翻译】板块，返回写入条数（0 表示文档不变）。
+
+    全篇遵守排版规范：中文华文楷体 / 英文 Times New Roman / 10.5 pt / 1.5 倍行距。
+    """
+    items = _iter_sentence_items(sentences)
+    if not items:
+        return 0
+
+    p = doc.add_paragraph()
+    p.paragraph_format.line_spacing = 1.5
+    p.paragraph_format.space_before = Pt(6)
+    r = p.add_run('【句子翻译】')
+    set_run_font(r, is_chinese=True)
+    r.bold = True
+
+    n = 0
+    for sec, en, cn_given in items:
+        n += 1
+        cn = (str(cn_given).strip() if cn_given else None) or translate(en) or '【待译】'
+        p = doc.add_paragraph()
+        p.paragraph_format.line_spacing = 1.5
+        r1 = p.add_run('%d. %s' % (n, cn))
+        set_run_font(r1, is_chinese=True)
+        r2 = p.add_run('  （%s）' % sec)
+        set_run_font(r2, is_chinese=True)
+
+        if is_recite:
+            p2 = doc.add_paragraph()
+            p2.paragraph_format.line_spacing = 1.5
+            r3 = p2.add_run(en)
+            set_run_font(r3, is_chinese=False)
+        else:
+            for _ in range(2):
+                pe = doc.add_paragraph()
+                pe.paragraph_format.line_spacing = 1.5
+    return n
+
+
+def _build_recite_docx(sections, title='语言点背诵版', section_meta=None, sentences=None,
+                       keep_raw=None):
     """
     背诵版（答案/记忆用）：2 列 —— 左中文(+词性) | 右英文。
     结构参照用户参考文档：标题行(合并) + 每篇[篇头(合并) / 文本话题(合并) / 文本体裁(合并)] + 词块。
@@ -1132,6 +1231,8 @@ def _build_recite_docx(sections, title='语言点背诵版', section_meta=None):
         return buf.getvalue()
 
     section_items = [(s, its) for s, its in sections.items() if its]
+    _sent_set = _sentence_keys(sentences)
+    _keep_set = set(e.strip().lower() for e in (keep_raw or []))
 
     table = doc.add_table(rows=1, cols=2, style='Table Grid')
     _set_table_width(table, [Cm(8), Cm(8)])
@@ -1157,21 +1258,27 @@ def _build_recite_docx(sections, title='语言点背诵版', section_meta=None):
         _add_merged_row(table, _genre, bold=False, is_chinese=True, height=20)
 
         for (en, cn, pos) in items:
+            if en.lower() in _sent_set:
+                continue  # 完整句已单独进入【句子翻译】板块，不在语言点表重复
             cn_display = cn if cn else '【待译】'
             cn_display = apply_pos(en, cn_display)
             row = table.add_row().cells
             row[0].text = cn_display
             _format_cell(row[0], bold=False, is_chinese=True)
-            row[1].text = normalize_collocation(en)
+            row[1].text = (en if en.lower() in _keep_set
+                           else normalize_collocation(en))
             _format_cell(row[1], bold=False, is_chinese=False)
             _set_row_height(table.rows[-1], 20)
+
+    _build_sentence_section(doc, sentences, is_recite=True)
 
     buf = io.BytesIO()
     doc.save(buf)
     return buf.getvalue()
 
 
-def _build_dictate_docx(sections, title='语言点默写版', section_meta=None):
+def _build_dictate_docx(sections, title='语言点默写版', section_meta=None, sentences=None,
+                        keep_raw=None):
     """
     默写版（练习用）：3 网格列 —— 左2列合并为中文(+词性)宽列，第3列为空白英文默写格。
     结构参照用户参考文档：标题行(合并) + 每篇[篇头+文本话题+文本体裁 合并为一行] + 词块(中文宽列|空白)。
@@ -1187,6 +1294,8 @@ def _build_dictate_docx(sections, title='语言点默写版', section_meta=None)
         return buf.getvalue()
 
     section_items = [(s, its) for s, its in sections.items() if its]
+    _sent_set = _sentence_keys(sentences)
+    _keep_set = set(e.strip().lower() for e in (keep_raw or []))
 
     table = doc.add_table(rows=1, cols=3, style='Table Grid')
     _set_table_width(table, [Cm(5.3), Cm(5.3), Cm(5.0)])
@@ -1213,6 +1322,8 @@ def _build_dictate_docx(sections, title='语言点默写版', section_meta=None)
         _add_merged_row(table, hdr_text, bold=True, is_chinese=True, height=44)
 
         for (en, cn, pos) in items:
+            if en.lower() in _sent_set:
+                continue  # 完整句已单独进入【句子翻译】板块，不在语言点表重复
             cn_display = cn if cn else '【待译】'
             cn_display = apply_pos(en, cn_display)
             row = table.add_row().cells
@@ -1222,6 +1333,8 @@ def _build_dictate_docx(sections, title='语言点默写版', section_meta=None)
             row[2].text = ''
             _format_cell(row[2], bold=False, is_chinese=False)
             _set_row_height(table.rows[-1], 20)
+
+    _build_sentence_section(doc, sentences, is_recite=False)
 
     buf = io.BytesIO()
     doc.save(buf)
@@ -1235,18 +1348,27 @@ def process_docx_bytes_table(input_bytes, base=''):
     return _build_dictate_docx(sections, (base + '语言点默写版') if base else '语言点默写版', section_meta)
 
 
-def process_docx_bytes_two(input_bytes, base='', section_meta=None):
+def process_docx_bytes_two(input_bytes, base='', section_meta=None, sentences=None,
+                          keep_raw=None):
     """
     从原始文档（粗体英文）生成两个独立文档：背诵版 + 默写版。
     返回 (背诵版_bytes, 默写版_bytes)。
+
     section_meta: 可选覆盖，dict[{section}] = {'topic':.., 'genre':..}。
         传入时直接采用（保证话题/体裁准确）；为 None 时自动按关键词概括。
+    sentences: 可选，dict[{篇目}] = [英文原句 或 (英文原句, 中文译文), ...]。
+        完整句从语言点表格分离，文末以【句子翻译】编号列表呈现；
+        为 None 时不产生该板块（默认行为与基础版完全一致）。
+    keep_raw: 可选，[英文词块, ...]；命中的条目不做固定搭配还原，保留原文形式
+        （用于「warn … against」这类还原会破坏语境的固定搭配）。
     """
     sections = _group_translations(input_bytes)
     if section_meta is None:
         section_meta = _build_section_meta(sections, input_bytes)
-    recite = _build_recite_docx(sections, (base + '语言点背诵版') if base else '语言点背诵版', section_meta)
-    dictate = _build_dictate_docx(sections, (base + '语言点默写版') if base else '语言点默写版', section_meta)
+    recite = _build_recite_docx(sections, (base + '语言点背诵版') if base else '语言点背诵版',
+                                section_meta, sentences, keep_raw)
+    dictate = _build_dictate_docx(sections, (base + '语言点默写版') if base else '语言点默写版',
+                                  section_meta, sentences, keep_raw)
     return recite, dictate
 
 
@@ -1390,6 +1512,106 @@ def text_to_docx_bytes(text):
     buf = io.BytesIO()
     doc.save(buf)
     return buf.getvalue()
+
+
+# ── A→B 共享词块清单（targets.json）───────────────────────────────────────────
+def _stable_target_key(en):
+    """稳定键：英文基本形式的小写归一，供跨批次合并时识别同一词块。"""
+    s = re.sub(r'\s+', ' ', normalize_collocation(en or '')).strip().lower()
+    return s
+
+
+def export_targets(sections, existing=None, paper='', source_docx='',
+                   data_status='真实材料：词块本体取自真实试卷与背诵版，可逐条核查'):
+    """把 A 环节 sections 合并进 B 环节共用的 targets.json 结构。
+
+    sections : {篇目: [(en, cn, pos), ...]}，直接来自 _group_translations。
+    existing : 已有 targets.json（dict）。按 stable_key 合并——
+               · 旧词块沿用原 Cxx 与教师精校字段（function／context／slots／notes）
+               · 新词块按篇目顺序追加 Cxx
+    返回 targets.json dict（不写文件，由调用方决定落盘位置）。
+
+    ★ 本函数只登记词块身份，不产出任何学生表现数据；数据状态红线随文件输出。
+      新落入条目的 function／context／slots 留空，由教师按 B 环节需要精校。
+    """
+    existing = existing or {}
+    targets = [dict(t) for t in existing.get('targets', [])]
+    known_keys = set(_stable_target_key(t.get('en', '')) for t in targets)
+    used_ids = set(t.get('id') for t in targets)
+    counter = [1]
+
+    def next_id():
+        while f'C{counter[0]:02d}' in used_ids:
+            counter[0] += 1
+        out = f'C{counter[0]:02d}'
+        used_ids.add(out)
+        counter[0] += 1
+        return out
+
+    def sec_order(s):
+        return _SENTENCE_ORDER.index(s) if s in _SENTENCE_ORDER else len(_SENTENCE_ORDER)
+
+    added = 0
+    for sec in sorted((sections or {}).keys(), key=sec_order):
+        for en, cn, pos in (sections.get(sec) or []):
+            if not en:
+                continue
+            key = _stable_target_key(en)
+            if not key or key in known_keys:
+                continue
+            known_keys.add(key)
+            targets.append({
+                'id': next_id(),
+                'stable_key': key,
+                'en': normalize_collocation(en),
+                'cn': cn or '',
+                'pos': pos,
+                'function': '',
+                'context': '',
+                'slots': [],
+                'source_section': sec,
+                'source_ref': '',
+                'notes': '由 A 环节自动落入，待教师补 function／context／slots',
+            })
+            added += 1
+
+    out = dict(existing)
+    out['schema_version'] = existing.get('schema_version', '1.0')
+    out['name'] = existing.get('name', '语言点目标词块共享清单（A／B 两环节唯一词块源）')
+    out['updated'] = datetime.now().strftime('%Y-%m-%d')
+    out['generated_by'] = existing.get('generated_by', '语言点翻译材料制作-E.D.STUDIO')
+    src = dict(existing.get('source') or {})
+    if paper:
+        src['paper'] = paper
+    if source_docx:
+        src['recite_docx'] = source_docx
+    src['data_status'] = data_status
+    out['source'] = src
+    out['judgement'] = existing.get('judgement') or {
+        'rule': '核心实词与语序一致计 1 处；大小写／标点／连字符归一；允许屈折变化、'
+                '{BE}／{OBJ}／{POSS}／{ONESELF} 按语境还原、词间插入 ≤2 词；'
+                '同义替换由 synonyms.txt 维护；语境恰当性分恰当／勉强／误用三档，误用不计命中。',
+        'consistency': '与 数据采集工具包/count_usage.py 及统计表「口径 5」逐字一致。',
+        'only_count': '只统计 Part E 独立写作；Part D 支架填空为控制性产出，不计入主动调用。',
+    }
+    out['statistics_status'] = {
+        'data_status': '设计样例推演（待真实批改回收）',
+        'note': '本清单只登记词块身份，不含任何学生表现数据。'
+                '申报表 84%／58%／312 人次／585 机会／52 处命中仍为设计样例推演值，'
+                '不得因本清单入库而改称真实数据。',
+    }
+    out['targets'] = targets
+    out['_last_export_added'] = added
+    return out
+
+
+def write_targets_json(targets_doc, path):
+    """把 export_targets() 结果落盘为 UTF-8 JSON（保留教师精校字段）。"""
+    doc = dict(targets_doc)
+    doc.pop('_last_export_added', None)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(doc, f, ensure_ascii=False, indent=2)
+    return path
 
 
 # ── CLI 测试 ────────────────────────────────────────────────────────────────

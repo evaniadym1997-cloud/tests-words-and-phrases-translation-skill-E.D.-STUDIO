@@ -1,0 +1,18 @@
+# 近义词 / 意译替换对照表
+# 用途：学生作文里把目标词块换成同义表达时，统计工具也能识别为"用上了"
+# 格式：同一行内的词互为近义，空格 / 逗号 / 竖线分隔；# 开头为注释
+# 用法：python count_usage.py <作文目录> <背诵版.docx> <输出.xlsx> <本文件路径>
+
+# ── 本套卷已确认的意译替换 ──────────────────────────────
+cheat deceive deceive 受骗 欺骗
+
+# ── 常见教学替换（按需增删）────────────────────────────
+protect safeguard
+combine merge
+develop foster
+require need
+avoid prevent
+remain stay
+improve enhance
+reduce cut
+increase boost

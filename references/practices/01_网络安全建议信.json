@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "practice_id": "01",
+  "title": "网络安全建议信",
+  "subtitle": "语料来源：Z20＋名校联盟 2027 届高三第一次学情诊断 · 七选五篇（真实试卷）",
+  "teacher_subtitle": "红粗体为挖空答案；含参考答案、逐空判定要点、批改登记表与统计口径",
+  "source": {
+    "paper": "Z20＋名校联盟 2027 届高三第一次学情诊断",
+    "section": "七选五",
+    "citation": "七选五 [93]—[99]",
+    "data_status": "真实试卷文本（可核查）"
+  },
+  "spec": {
+    "word_count": [110, 130],
+    "body_paragraphs": 3,
+    "paragraph_functions": ["点题与写信目的", "具体建议与缘由", "风险提醒与收束倡议"],
+    "answer_rows": [3, 4, 3],
+    "min_target_usage": 3,
+    "salutation": "Dear fellow students,",
+    "closing": ["Yours,", "Li Hua"],
+    "genre": "倡议信（a letter of advice）"
+  },
+  "task_prompt": "假定你是校学生会主席李华。近期学校不少同学拍摄校园短视频、希望成为「校园博主」。请结合上面的建议，用英语给全校同学写一封倡议信（a letter of advice）。内容包括：① 理解并肯定同学们的热情，说明写信目的；② 提出两条保护账号与个人信息的具体建议，并说明缘由；③ 提醒注意网络诈骗与陌生人风险，并发出倡议。词数 110—130；正文须分三段，依次承担「点题与目的／具体建议／风险提醒与收束」，段间衔接自然，可适当增加细节以使行文连贯。",
+  "format_note": "格式与结构：Dear fellow students, … Yours, Li Hua；正文严格三段（点题与目的／具体建议／风险提醒与收束），词数 110—130，称呼与落款不计入词数。",
+  "source_sentences": [
+    {
+      "text": "More than 30% of Gen Alpha children long to become social media creators, with around 32% of 12-to-15-year-olds naming \"YouTuber\" as their dream job.",
+      "highlight": "long to become social media creators",
+      "target_id": "C26",
+      "citation": "七选五 [93]",
+      "blank_ref": "空 1"
+    },
+    {
+      "text": "When children express the desire to be online influencers, parents should avoid shutting down their enthusiasm.",
+      "highlight": "avoid shutting down their enthusiasm",
+      "target_id": "C21",
+      "citation": "七选五 [95]",
+      "blank_ref": "空 2"
+    },
+    {
+      "text": "To that end, parents should communicate with ... in a curious and open manner rather than being critical.",
+      "highlight": "To that end",
+      "target_id": "C03",
+      "citation": "七选五 [94]",
+      "blank_ref": "空 3"
+    },
+    {
+      "text": "Beyond that, parents should help children develop safe digital habits.",
+      "highlight": "develop safe digital habits",
+      "target_id": "C14",
+      "citation": "七选五 [97]",
+      "blank_ref": "空 5"
+    },
+    {
+      "text": "Warning ... against hidden online dangers is equally necessary. As would-be young influencers start gaining visibility, they may be targeted by scams that aim to steal personal data.",
+      "highlight": "would-be",
+      "target_id": "C23",
+      "citation": "七选五 [98]",
+      "blank_ref": "空 6—8"
+    },
+    {
+      "text": "With proper parental guidance, young creators can build their voice without compromising their safety.",
+      "highlight": "build their voice without compromising their safety",
+      "target_id": "C25",
+      "citation": "七选五 [99]",
+      "blank_ref": "空 10"
+    }
+  ],
+  "paragraphs": [
+    {
+      "tag": "P1",
+      "label": "第 1 段｜点题与写信目的",
+      "text": "Many of us {1}, and it is natural to share our school life online. When classmates express the desire to be online influencers, we should {2}. {3}, I would like to offer two suggestions."
+    },
+    {
+      "tag": "P2",
+      "label": "第 2 段｜具体建议与缘由",
+      "text": "First, {4} what we have learnt about online safety and {5}: adjust privacy settings, turn off location tagging and set strong passwords. Never post home addresses or schedules. Second, we must {6}. As {7} creators gain visibility, they may {8} aiming to steal personal data."
+    },
+    {
+      "tag": "P3",
+      "label": "第 3 段｜风险提醒与收束倡议",
+      "text": "Short videos are {9} a passing trend. With proper guidance, we can {10}. Let us share, but stay safe."
+    }
+  ],
+  "blanks": [
+    {"n": 1, "target_id": "C26", "answer": "long to become social media creators", "hint_zh": "渴望成为社交媒体创作者", "function": "引出话题·描述现象", "source_ref": "七选五 [93]", "judgement": "词块表作 social media creator（单数）；原文为复数 creators，属允许屈折变化。"},
+    {"n": 2, "target_id": "C21", "answer": "avoid shutting down their enthusiasm", "hint_zh": "避免扼杀他们的热情", "function": "先肯定·委婉表态", "source_ref": "七选五 [95]", "judgement": "avoid 后接动名词 shutting；their 指前句 classmates，照抄原文不还原。"},
+    {"n": 3, "target_id": "C03", "answer": "To that end", "hint_zh": "为此，为达到这一目的", "function": "举措衔接·三段式过渡", "source_ref": "七选五 [94]｜任务单 C03", "judgement": "位于句首须大写 To，后接逗号；勿写 to this end。"},
+    {"n": 4, "target_id": "C01", "answer": "draw on", "hint_zh": "利用，借助", "function": "引出依据·建议信必备", "source_ref": "B 篇 [23]｜任务单 C01（跨篇迁移）", "judgement": "及物短语，后接名词性成分；勿写成 draw in / draw from。"},
+    {"n": 5, "target_id": "C14", "answer": "develop safe digital habits", "hint_zh": "养成安全的数字习惯", "function": "措施一·核心建议", "source_ref": "七选五 [97]｜任务单 C14", "judgement": "与空 4 并列祈使句，动词用原形；核心实词 develop / safe / digital / habits 缺一不计命中。"},
+    {"n": 6, "target_id": "C22", "answer": "warn ourselves against hidden online dangers", "hint_zh": "警告自己防范隐藏的网络危险", "function": "措施二·风险提醒", "source_ref": "七选五 [98]（词块 warn ... against hidden online dangers）", "judgement": "词块中 ... 为宾语占位，按语境还原为 ourselves；against 不可漏。"},
+    {"n": 7, "target_id": "C23", "answer": "would-be", "hint_zh": "想要成名的，未来的", "function": "限定对象·高级定语", "source_ref": "七选五 [98]", "judgement": "连字符不可省，后接名词；单独一个词也计 1 处命中。"},
+    {"n": 8, "target_id": "C24", "answer": "be targeted by scams", "hint_zh": "成为诈骗的目标", "function": "风险说明·被动语态", "source_ref": "七选五 [98]", "judgement": "may 后接动词原形 be；核心为 target(ed) + by + scam(s)，勿写 target by。"},
+    {"n": 9, "target_id": "C08", "answer": "far more than", "hint_zh": "远不止是（句中已有 are，空内不填 be）", "function": "递进评价·收束", "source_ref": "语法填空 [106]｜任务单 C08（跨篇迁移）", "judgement": "词块表作 be far more than；本句 be 由 are 承担，只填 far more than。与审校案例「at its heart be → is」同属 be 按语境还原。"},
+    {"n": 10, "target_id": "C25", "answer": "build our voice without compromising our safety", "hint_zh": "在不危及自身安全的前提下发出自己的声音", "function": "主题升华·结尾", "source_ref": "七选五 [99]（词块 build their voice ... their safety）", "judgement": "their → our 按语境还原；without 后须接动名词 compromising。"}
+  ],
+  "scoring_notes": [
+    "结构与字数：正文严格三段，依次承担「点题与写信目的／具体建议与缘由／风险提醒与收束倡议」，词数 110—130（称呼与落款不计）。段数不符、少于 100 词或多于 140 词，在备注栏注明并降一档。",
+    "内容要点（3 分档）：肯定热情／两条具体建议及缘由／网络风险提醒与倡议，缺一项扣一档。",
+    "词块调用：只统计 Part E。学生在文末自报编号，教师逐条核对，「照抄中文提示」或「误用」不计；自报与实测不符的，以实测为准并记为「勉强」。",
+    "语言准确：重点看 be 按语境还原（空 9）、宾语与物主代词还原（空 6、10）、avoid / without 后接动名词（空 2、10）——这三处正是技能审校中的高频纠错点。"
+  ],
+  "data_status": "真实课堂材料（试卷与背诵版可核查）；不含任何虚构学生数据",
+  "handin_note": "① 只交 Part E；② 不写姓名与学号，由课代表统一编 S 号；③ 教师按「核心实词与语序一致计 1 处」判定命中，大小写、标点、连字符归一，允许屈折变化与词间插入 ≤2 词；④ 结果填入《写作词块调用·样本采集与批改统计表》「习作精批记录」，汇总看板自动更新。"
+}
