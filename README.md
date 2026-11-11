@@ -13,7 +13,7 @@
 ```
 真实试卷 .docx（粗体英文）
    │
-   ├── A 环节 · 挖空翻译 ──► 背诵版.docx（中｜英） + 默写版.docx（中｜空）
+   ├── A 环节 · 套卷语料整理 ──► 背诵版.docx（中｜英） + 默写版.docx（中｜空）
    │                              │
    │                              └──► export_targets() ──► targets.json
    │                                     Cxx + 中文 + 功能 + 语境 + 还原槽位
@@ -45,6 +45,7 @@
 - **只统计 Part E**：Part D 支架填空是控制性产出，不计主动调用。
 - **槽位还原**：`{BE}/{OBJ}/{POSS}/{ONESELF}` 记录「词块原貌 → 本语境还原」，直击 `at its heart be → is` 这类高频错点。
 - **答案键 + 校验报告**：机器可读的 Cxx→答案→槽位→判定，以及可复核的规格证据。
+- **原创题样例**：练习 02「AI时代的真实成长」用真实试卷词块自定英文演讲稿题，113 词／3 段／10 空，题面为教学设计样例。
 
 ### 统计
 - `count_usage.py --targets targets.json --practice 01` 按练习的目标 ID 统计，xlsx 带「目标ID／含槽位词块／功能」列。
@@ -115,6 +116,14 @@ out/应用文改写练习_01_网络安全建议信_answer_key.json
 out/应用文改写练习_01_网络安全建议信_生成与校验说明.md
 ```
 
+### 原创应用文写作设计练习 02（英文演讲稿）
+
+```bash
+python3 references/appwriting_core.py \
+  --spec references/practices/02_AI时代的真实成长.json \
+  --targets references/targets.json --out ./out02
+```
+
 ### 统计写作调用
 
 ```bash
@@ -136,7 +145,8 @@ python3 references/count_usage.py <作文目录> references/targets.json ./usage
 │   ├── appwriting_core.py         # B 引擎（spec 驱动）
 │   ├── targets.json               # A/B 唯一词块源（Cxx）
 │   ├── practices/                 # 每次 B 练习的规格
-│   │   └── 01_网络安全建议信.json
+│   │   ├── 01_网络安全建议信.json
+│   │   └── 02_AI时代的真实成长.json
 │   ├── count_usage.py             # 命中统计（支持 --targets / --practice）
 │   ├── matparse.py / synonyms.txt
 │   ├── cloze_app.html / cloze_web_v3.py   # A 的本地 Web 交互层
@@ -175,11 +185,18 @@ python3 tests/test_b_module.py    # B：校验阻断、判定契约、稳定 ID�
 A 的回归用 `git show` 之外的基线副本与当前引擎对拍，把网络翻译替换为确定性桩；
 比较的是 docx **逐 zip 部件内容**（排除 python-docx 每次保存写入的容器时间戳噪声）。
 
+## 命名约定
+
+- 参赛材料与技能文档中的 A 环节统一称「套卷语料整理」。
+- 工具界面标题与运行时输出文件名按兼容性约定保留历史命名，不随文档术语替换改动。
+- Git 历史 commit 标题为不可变史实，保留原措辞；本仓库当前文档以上述约定为准。
+
 ## 数据口径
 
 - 词块本体来自真实试卷与背诵版，可逐条核查；**学生表现数据不随本仓库产出**。
 - `targets.json` 显式声明 `statistics_status`：未回收真实批改前一律「设计样例推演（待真实批改回收）」。
 - B 模块生成的教师版刻意不写死机会数／任务次数，避免把推演值固化进模板。
+- 练习 02 题面为教学设计样例，不含虚构学生数据；113 词／10 空是规格证据，不是学生成效。
 - 赛事红线：严禁虚构、造假；不把预期成效当成事实。学生习作去标识（S01…），原件留档。
 
 ## License

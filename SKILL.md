@@ -1,6 +1,6 @@
 ---
 name: 语言点翻译材料制作-E.D.STUDIO
-description: "把英语试卷 / 外刊精读 .docx 的粗体语言点做成「背诵版 + 默写版」（A 环节·挖空翻译），并把同一批词块经共享 targets.json 迁移到 110—130 词三段式应用文双版练习与命中统计（B 环节·应用文写作运用）。当用户要求挖空翻译 / 语言点 / 背诵版+默写版 / 中英对照表 / 应用文改写 / 写作词块迁移练习 / 写作调用统计 / A→B 闭环材料时使用。"
+description: "把英语试卷 / 外刊精读 .docx 的粗体语言点做成「背诵版 + 默写版」（A 环节·套卷语料整理），并把同一批词块经共享 targets.json 迁移到 110—130 词三段式应用文双版练习与命中统计（B 环节·应用文写作运用）。当用户要求套卷语料整理 / 语言点 / 背诵版+默写版 / 中英对照表 / 应用文改写 / 写作词块迁移练习 / 写作调用统计 / A→B 闭环材料时使用。"
 agent_created: true
 ---
 
@@ -12,7 +12,7 @@ agent_created: true
 真实试卷 .docx（粗体英文）
         │
         ▼
-【A 环节·挖空翻译】──► 背诵版.docx（中｜英）＋ 默写版.docx（中｜空）
+【A 环节·套卷语料整理】──► 背诵版.docx（中｜英）＋ 默写版.docx（中｜空）
         │                      │
         │                      └─► export_targets() 落盘共享词块清单
         │                                  targets.json（Cxx + 中文 + 功能 + 语境 + 槽位）
@@ -34,7 +34,7 @@ agent_created: true
 
 | 意图 | 走哪个环节 | 触发说法 |
 |---|---|---|
-| 从试卷 / 外刊做双轨材料 | **A** | 挖空翻译、语言点、背诵版 + 默写版、中英对照表 |
+| 从试卷 / 外刊做双轨材料 | **A** | 套卷语料整理、语言点、背诵版 + 默写版、中英对照表 |
 | 外刊精读源含整句加粗 | **A（混合版式）** | 句子翻译板块、整句默写 |
 | 把词块迁移进应用文 | **B** | 应用文改写、迁移练习、支架填空、三段式、110—130 词 |
 | 统计学生是否真的用上 | **B + 统计** | 写作调用率、词块命中、命中归因、S 编号习作 |
@@ -50,16 +50,16 @@ agent_created: true
 | `references/cloze_core.py` | A 引擎：提取 → 标准化 → 双版 docx → `export_targets()` |
 | `references/appwriting_core.py` | B 引擎：spec 驱动生成双版练习 + 答案键 + 校验报告 |
 | `references/targets.json` | **A/B 唯一词块源**（Cxx 稳定 ID、功能、语境、槽位、判定规则、数据状态） |
-| `references/practices/NN_标题.json` | 每次 B 练习的规格（语料、段落、挖空、任务、评分要点） |
+| `references/practices/NN_标题.json` | 每次 B 练习的规格（语料、段落、挖空、任务、评分要点）；现有 01 倡议信、02 原创演讲稿 |
 | `references/count_usage.py` | 命中统计（`--targets` / `--practice` 支持 Cxx 归因，兼容旧读背诵版） |
 | `references/matparse.py` / `synonyms.txt` | 统计依赖 / 教师维护的同义替换表 |
-| `references/cloze_app.html` / `cloze_web_v3.py` | A 环节的本地 Web 交互版（B 目前为 CLI/spec 驱动） |
+| `references/cloze_app.html` / `cloze_web_v3.py` | A 环节的本地 Web 交互版（B 目前为 CLI/spec 驱动；界面标题与输出文件名按兼容性保留历史命名） |
 | `tests/regress_engine.py` | A 回归：默认路径逐 zip 部件零差异 + 完整句分流 |
 | `tests/test_b_module.py` | B 回归：校验阻断、判定契约对拍、稳定 ID、数据红线 |
 
 ---
 
-## 环节 A｜挖空翻译
+## 环节 A｜套卷语料整理
 
 ### 硬性交付约定
 1. **双文档**：`XX语言点背诵版.docx` + `XX语言点默写版.docx`（同目录）。
@@ -139,6 +139,11 @@ python3 references/appwriting_core.py \
 python3 references/appwriting_core.py \
   --spec references/practices/01_网络安全建议信.json \
   --targets references/targets.json --out <目录>
+
+# 原创应用文写作设计练习 02（英文演讲稿）
+python3 references/appwriting_core.py \
+  --spec references/practices/02_AI时代的真实成长.json \
+  --targets references/targets.json --out <目录>
 ```
 可选 `--student-only` / `--teacher-only` / `--json`。**任一断言失败即阻断，不出文件。**
 
@@ -164,12 +169,20 @@ python3 references/appwriting_core.py \
 - [ ] 答案键含规格快照、判定规则、数据状态；生成与校验说明含 Cxx 归因表
 - [ ] **生成物不出现任何学生表现数字**，不把推演值说成真实成效
 
+### 教学设计样例：原创题 02「AI时代的真实成长」
+
+- 题面：`references/practices/02_AI时代的真实成长.json`；体裁为英文演讲稿，与练习 01 倡议信不同。
+- 真实语料：D 篇 AI 谄媚与人际成长、语法填空马头琴、完形 Kofi、阅读 B 篇 Houdini；`source_sentences` 逐条带 `citation` 与 `blank_ref`。
+- 规格：正文 113 词、3 段（32／42／39）、10 空；目标词块 C19、C09、C13、C11、C12、C02、C16、C10、C08、C20。
+- 数据状态：题目情境为**教学设计样例**，不含虚构学生数据；真实词块与试卷原句可逐条核查。
+- 教学用途：先展示「真实词块 → 原创情境 → 三段式功能挖空 → 双版答案键」，再发 Part E 独立写作，回收后按 Cxx 回填统计。
+
 ---
 
 ## 闭环工作流：从 A 到真实数据回填
 
 1. **A 出双轨材料** + `export_targets()` 更新 `targets.json`（Cxx 稳定）。
-2. **教师精校**新词块的 `function/context/slots`；挑出适合改写的篇目（`现象 + 建议` 结构最易同构）。
+2. **教师精校**新词块的 `function/context/slots`；挑出适合改写的篇目（`现象 + 建议` 结构最易同构）。原创情境样例见 `practices/02_AI时代的真实成长.json`，真实语料来自 D 篇／语法填空／完形／阅读 B 篇，题面为教学设计样例。
 3. **B 写 spec** 并跑 `appwriting_core.py`，产出学生版 / 教师版 / 答案键 / 校验报告。
 4. **课堂发 Part E**，回收后去姓名学号、编 S 号、原件留档。
 5. **教师逐篇标命中**：`count_usage.py <作文目录> targets.json <结果.xlsx> --targets targets.json --practice NN`（结果表带「目标ID／含槽位词块／功能」列，可归因回 A）。语境恰当性分「恰当／勉强／误用」，误用不计命中。
@@ -194,7 +207,7 @@ python3 references/appwriting_core.py \
 - [ ] 每份材料有明确数据状态；无「把预期当事实」表述；学生样本已去标识
 - [ ] SKILL.md 的每条能力承诺都能在引擎里找到对应函数与参数
 - [ ] `python3 tests/regress_engine.py` 与 `python3 tests/test_b_module.py` 全绿
-- [ ] 申报表、视频分镜、解说 PPT、佐证材料四处都能找到 A→B 闭环的对应位置
+- [ ] 申报表、视频分镜、解说 PPT、佐证材料四处都能找到 A→B 闭环与原创题 02 的对应位置
 
 ---
 

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-挖空翻译 Web 工具 V3
+套卷语料整理 Web 工具 V3
 - 支持拖拽上传文件（→ 拖拽到白色区域即可）
 - 使用 base64 编码传输文件（避免 multipart 解析问题）
 - 使用 cloze_core 模块处理 .docx
 """
+# 界面标题与运行时输出文件名按兼容性保留历史命名，不随文档术语替换改动。
 import urllib.parse
 import os
 import sys

@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "practice_id": "02",
+  "title": "AI时代的真实成长",
+  "subtitle": "语料来源：Z20＋名校联盟 2027 届高三第一次学情诊断 · D 篇（AI 谄媚与人际成长）、语法填空（马头琴）与阅读 B 篇（Houdini）——真实试卷",
+  "teacher_subtitle": "红粗体为挖空答案；含参考答案、逐空判定要点、评分提示、批改登记表与统计口径",
+  "source": {
+    "paper": "Z20＋名校联盟 2027 届高三第一次学情诊断（2608Z20 一联）",
+    "section": "D 篇 / 语法填空 / 阅读 B 篇 / 完形填空",
+    "citation": "D 篇 [74]—[77]、语法填空 [60]、阅读 B 篇 [33]、完形填空 [111]",
+    "data_status": "真实试卷文本（可核查）；原创任务情境为教学设计样例，不含学生数据"
+  },
+  "spec": {
+    "word_count": [
+      110,
+      130
+    ],
+    "body_paragraphs": 3,
+    "paragraph_functions": [
+      "现象与点题",
+      "建议与缘由",
+      "伦理追问与号召"
+    ],
+    "answer_rows": [
+      3,
+      4,
+      3
+    ],
+    "min_target_usage": 3,
+    "salutation": "Dear friends,",
+    "closing": [
+      "Thank you."
+    ],
+    "genre": "英文演讲稿（a speech）"
+  },
+  "task_prompt": "假定你是校英语社团负责人李华。学校将举办以「AI 与人的成长」为主题的英语演讲比赛，请结合上面的真实语料，写一篇英文演讲稿。内容包括：① 点题：AI 可以成为忠实的伴侣，但真实的社会生活很少一帆风顺；② 建议：说明我们该如何应对社交世界，并在分歧中深化信任与个人成长；③ 升华：提出这背后的伦理问题，并发出号召。词数 110—130；正文须分三段，依次承担「现象与点题／建议与缘由／伦理追问与号召」，段间衔接自然，可适当增加细节以使行文连贯。",
+  "format_note": "格式与结构：Dear friends, … Thank you.；正文严格三段（现象与点题／建议与缘由／伦理追问与号召），词数 110—130，称呼与落款不计入词数。",
+  "source_sentences": [
+    {
+      "text": "Since then,the morin khuur has remained a faithful companion to the Mongolian people.",
+      "highlight": "a faithful companion",
+      "target_id": "C19",
+      "citation": "语法填空 [60]",
+      "blank_ref": "空 1"
+    },
+    {
+      "text": "Social life is rarely frictionless,because people are not perfectly in tune with one another.",
+      "highlight": "rarely frictionless",
+      "target_id": "C09",
+      "citation": "D 篇 [74]",
+      "blank_ref": "空 2、3"
+    },
+    {
+      "text": "Human well-being depends on the ability to navigate the social world.",
+      "highlight": "navigate the social world",
+      "target_id": "C11",
+      "citation": "D 篇 [74]",
+      "blank_ref": "空 4"
+    },
+    {
+      "text": "These moments are crucial for deepening trust and personal growth.",
+      "highlight": "deepening trust and personal growth",
+      "target_id": "C12",
+      "citation": "D 篇 [74]",
+      "blank_ref": "空 5"
+    },
+    {
+      "text": "...and in turn,how they respond to conflict and whether they take responsibility when things go wrong.",
+      "highlight": "in turn",
+      "target_id": "C02",
+      "citation": "D 篇 [75]",
+      "blank_ref": "空 6"
+    },
+    {
+      "text": "His classmates were posting acceptance letters and photos from campus visits,their futures already beginning to take shape.",
+      "highlight": "take shape",
+      "target_id": "C16",
+      "citation": "完形填空 [111]",
+      "blank_ref": "空 7"
+    },
+    {
+      "text": "This tension raises fundamental ethical questions:Should we prioritize immediate emotional comfort or long-term social health?",
+      "highlight": "raises fundamental ethical questions",
+      "target_id": "C10",
+      "citation": "D 篇 [77]",
+      "blank_ref": "空 8"
+    }
+  ],
+  "paragraphs": [
+    {
+      "tag": "P1",
+      "label": "第 1 段｜现象与点题",
+      "text": "AI can be {1},always agreeing with us.Yet real social life is {2}:people are not perfectly {3}.Disagreement and repair are part of being human."
+    },
+    {
+      "tag": "P2",
+      "label": "第 2 段｜建议与缘由",
+      "text": "How do we grow? Well-being depends on the ability to {4}.When we disagree respectfully and repair damaged trust,we {5}.Such honest reflection {6} teaches us responsibility.Real progress {7} through friction."
+    },
+    {
+      "tag": "P3",
+      "label": "第 3 段｜伦理追问与号召",
+      "text": "This {8}:immediate comfort or long-term social health?AI can support us,but growth is {9} a comfortable echo chamber.Real relationships,friction and all,{10} than any perfect machine."
+    }
+  ],
+  "blanks": [
+    {
+      "n": 1,
+      "target_id": "C19",
+      "answer": "a faithful companion",
+      "hint_zh": "忠实的伴侣",
+      "function": "先肯定·委婉转折",
+      "source_ref": "语法填空 [60]｜任务单 C19",
+      "judgement": "词块作 a faithful companion；句中 AI can be 后接单数名词短语，照抄即可；核心实词 faithful／companion 缺一不计命中。"
+    },
+    {
+      "n": 2,
+      "target_id": "C09",
+      "answer": "rarely frictionless",
+      "hint_zh": "很少一帆风顺",
+      "function": "承认局限·主题句",
+      "source_ref": "D 篇 [74]｜任务单 C09",
+      "judgement": "形容词短语作表语；rarely 为否定副词不可漏；frictionless 含 -less 后缀，拼错不计。"
+    },
+    {
+      "n": 3,
+      "target_id": "C13",
+      "answer": "in tune with",
+      "hint_zh": "与……协调一致，与……合拍",
+      "function": "表达契合度·承接",
+      "source_ref": "D 篇 [74]｜任务单 C13",
+      "judgement": "介词短语后接 one another；勿写 in tune to；词块自带 ... 占位，本句由 one another 承担。"
+    },
+    {
+      "n": 4,
+      "target_id": "C11",
+      "answer": "navigate the social world",
+      "hint_zh": "应对社交世界，在社交场中进退自如",
+      "function": "引出依据·核心建议",
+      "source_ref": "D 篇 [74]｜任务单 C11",
+      "judgement": "ability to 后接动词原形 navigate；核心实词 navigate／social／world 缺一不计；勿写 navigate in the social world。"
+    },
+    {
+      "n": 5,
+      "target_id": "C12",
+      "answer": "deepen trust and personal growth",
+      "hint_zh": "深化信任与个人成长",
+      "function": "论证收益·中段结论",
+      "source_ref": "D 篇 [74]｜任务单 C12",
+      "judgement": "we 后接动词原形 deepen；此处作收益论证（练习 01 中同词块作措施句）；核心实词 deepen／trust／personal／growth 缺一不计。"
+    },
+    {
+      "n": 6,
+      "target_id": "C02",
+      "answer": "in turn",
+      "hint_zh": "反过来，转而；依次",
+      "function": "承接因果·逻辑衔接",
+      "source_ref": "D 篇 [75]｜任务单 C02",
+      "judgement": "副词短语作状语，位于实义动词 teaches 前；勿写 by turn；停用词过滤后仅剩 turn，须用完整序列判定，in 不可省。"
+    },
+    {
+      "n": 7,
+      "target_id": "C16",
+      "answer": "takes shape",
+      "hint_zh": "（计划、想法等）形成，成形",
+      "function": "情节推进·中段收束",
+      "source_ref": "完形填空 [111]｜任务单 C16（跨篇迁移）",
+      "judgement": "词块为 take shape；主语 Real progress 为第三人称单数，按语境还原为 takes shape，允许屈折变化；勿写 take shapes。"
+    },
+    {
+      "n": 8,
+      "target_id": "C10",
+      "answer": "raises fundamental ethical questions",
+      "hint_zh": "提出根本性的伦理问题",
+      "function": "话题升华·伦理追问",
+      "source_ref": "D 篇 [77]｜任务单 C10",
+      "judgement": "词块为 raise fundamental ethical questions；主语 This 第三人称单数，还原为 raises；核心实词 raise／fundamental／ethical／question 缺一不计。"
+    },
+    {
+      "n": 9,
+      "target_id": "C08",
+      "answer": "far more than",
+      "hint_zh": "远不止是，远远超过（句中已有 is，空内不填 be）",
+      "function": "递进评价·对比",
+      "source_ref": "语法填空 [106]｜任务单 C08（跨篇迁移，同练习 01 空 9）",
+      "judgement": "词块为 be far more than；本句 be 由 is 承担，只填 far more than。与审校案例「at its heart be → is」同属 be 按语境还原。"
+    },
+    {
+      "n": 10,
+      "target_id": "C20",
+      "answer": "bring more wonder and fascination",
+      "hint_zh": "带来更多惊奇与魅力",
+      "function": "情感收束·主题升华",
+      "source_ref": "阅读 B 篇 [33]｜任务单 C20（跨篇迁移）",
+      "judgement": "主语 Real relationships 为复数，动词用原形 bring；核心实词 bring／wonder／fascination 缺一不计；more 写 much more 仍计命中。"
+    }
+  ],
+  "scoring_notes": [
+    "结构与字数：正文严格三段，依次承担「现象与点题／建议与缘由／伦理追问与号召」，词数 110—130（称呼与落款不计）。段数不符、少于 100 词或多于 140 词，在备注栏注明并降一档。",
+    "内容要点（3 分档）：点明 AI 陪伴与真实生活的反差／给出应对社交世界与深化信任的建议／提出伦理问题并号召，缺一项扣一档。",
+    "词块调用：只统计 Part E。学生在文末自报编号，教师逐条核对；「照抄中文提示」或「误用」不计；自报与实测不符，以实测为准并记为「勉强」。",
+    "语言准确：重点看第三人称单数还原（空 7 takes、空 8 raises）、be 按语境承担（空 9）、否定副词与介词搭配（空 2 rarely、空 3 in tune with）——这几处正是技能审校中的高频纠错点。"
+  ],
+  "data_status": "真实课堂材料（试卷与背诵版可核查）；原创题情境为教学设计样例，不含任何虚构学生数据",
+  "handin_note": "① 只交 Part E；② 不写姓名与学号，由课代表统一编 S 号；③ 教师按「核心实词与语序一致计 1 处」判定命中，大小写、标点、连字符归一，允许屈折变化与词间插入 ≤2 词；④ 结果填入《写作词块调用·样本采集与批改统计表》「习作精批记录」，汇总看板自动更新。"
+}

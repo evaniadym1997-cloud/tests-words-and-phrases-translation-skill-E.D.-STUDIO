@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "语言点目标词块共享清单（A／B 两环节唯一词块源）",
   "generated_by": "语言点翻译材料制作-E.D.STUDIO · 批次1 P0-4",
-  "updated": "2026-11-10",
+  "updated": "2026-11-11",
   "source": {
     "paper": "Z20＋名校联盟 2027 届高三第一次学情诊断（2608Z20 一联）",
     "recite_docx": "2608Z20一联语言点背诵版.docx",
@@ -28,42 +28,410 @@
     "note": "本清单只登记词块身份，不含任何学生表现数据。申报表 84%／58%／312 人次／585 机会／52 处命中仍为设计样例推演值，不得因本清单入库而改称真实数据。"
   },
   "targets": [
-    {"id": "C01", "stable_key": "draw on", "en": "draw on", "cn": "利用，借助", "pos": null, "function": "引出依据／经验", "context": "draw on what we have learnt", "slots": [], "source_section": "B篇", "source_ref": "B 篇 [23]", "notes": "跨篇迁移到应用文中段作依据句"},
-    {"id": "C02", "stable_key": "in turn", "en": "in turn", "cn": "反过来，转而；依次", "pos": null, "function": "承接因果", "context": "..., which in turn ...", "slots": [], "source_section": "", "source_ref": "", "notes": ""},
-    {"id": "C03", "stable_key": "to that end", "en": "to that end", "cn": "为此，为了达到那个目的", "pos": null, "function": "举措衔接", "context": "提出举措前的衔接", "slots": [], "source_section": "七选五", "source_ref": "七选五 [94]｜背诵版 [66]", "notes": "句首须大写 To，后接逗号"},
-    {"id": "C04", "stable_key": "up to now", "en": "up to now", "cn": "迄今为止", "pos": null, "function": "综述现状", "context": "常配现在完成时", "slots": [], "source_section": "", "source_ref": "", "notes": ""},
-    {"id": "C05", "stable_key": "at its heart be ...", "en": "at its heart be ...", "cn": "其核心是……", "pos": null, "function": "点明核心／主题句", "context": "须按语境把 be 还原为 is／was", "slots": ["{BE}"], "source_section": "", "source_ref": "", "notes": "真实审校案例：at its heart be → is"},
-    {"id": "C06", "stable_key": "commit oneself to", "en": "commit oneself to", "cn": "致力于，投身于", "pos": null, "function": "表态", "context": "to 为介词，后接名词／动名词", "slots": ["{ONESELF}"], "source_section": "", "source_ref": "", "notes": ""},
-    {"id": "C07", "stable_key": "far from successful", "en": "far from successful", "cn": "远非成功", "pos": null, "function": "委婉否定", "context": "避免绝对化", "slots": [], "source_section": "", "source_ref": "", "notes": ""},
-    {"id": "C08", "stable_key": "be far more than", "en": "be far more than", "cn": "远不止是，远远超过", "pos": null, "function": "递进评价", "context": "be 可按语境还原或由句中已有 be 承担", "slots": ["{BE}"], "source_section": "语法填空", "source_ref": "语法填空 [106]", "notes": "练习 01 空 9 由句中 are 承担 be，只填 far more than"},
-    {"id": "C09", "stable_key": "rarely frictionless", "en": "rarely frictionless", "cn": "很少一帆风顺", "pos": null, "function": "承认局限", "context": "增强辩证性", "slots": [], "source_section": "", "source_ref": "", "notes": ""},
-    {"id": "C10", "stable_key": "raise fundamental ethical questions", "en": "raise fundamental ethical questions", "cn": "提出根本性的伦理问题", "pos": null, "function": "话题升华", "context": "科技／社会话题", "slots": [], "source_section": "D篇", "source_ref": "D 篇 [56]", "notes": ""},
-    {"id": "C11", "stable_key": "navigate the social world", "en": "navigate the social world", "cn": "应对社交世界，在社交场中进退自如", "pos": null, "function": "人际／成长描写", "context": "人际／成长类话题", "slots": [], "source_section": "", "source_ref": "", "notes": ""},
-    {"id": "C12", "stable_key": "deepen trust and personal growth", "en": "deepen trust and personal growth", "cn": "深化信任与个人成长", "pos": null, "function": "论证收益", "context": "论证收益", "slots": [], "source_section": "", "source_ref": "", "notes": ""},
-    {"id": "C13", "stable_key": "in tune with", "en": "in tune with", "cn": "与……协调一致，与……合拍", "pos": null, "function": "表达契合度", "context": "后接名词性成分", "slots": ["..."], "source_section": "", "source_ref": "", "notes": ""},
-    {"id": "C14", "stable_key": "develop safe digital habits", "en": "develop safe digital habits", "cn": "养成安全的数字习惯", "pos": null, "function": "措施一·核心建议", "context": "网络安全建议信", "slots": [], "source_section": "七选五", "source_ref": "七选五 [97]｜背诵版 [70]", "notes": "与建议句并列时动词用原形"},
-    {"id": "C15", "stable_key": "protect ordinary people from being cheated", "en": "protect ordinary people from being cheated", "cn": "保护普通人免受欺骗", "pos": null, "function": "提出措施／倡议", "context": "from 后接动名词被动式", "slots": [], "source_section": "", "source_ref": "", "notes": ""},
-    {"id": "C16", "stable_key": "take shape", "en": "take shape", "cn": "（计划、想法等）形成，成形", "pos": null, "function": "情节推进", "context": "情节推进", "slots": [], "source_section": "完形填空", "source_ref": "", "notes": ""},
-    {"id": "C17", "stable_key": "force one's way upward", "en": "force one's way upward", "cn": "奋力向上生长", "pos": null, "function": "动作与意志描写", "context": "动作与意志描写", "slots": ["{POSS}"], "source_section": "完形填空", "source_ref": "", "notes": "one's 按主语还原"},
-    {"id": "C18", "stable_key": "stay connected with one's cultural roots", "en": "stay connected with one's cultural roots", "cn": "与自己的文化根源保持联系", "pos": null, "function": "主题升华", "context": "文化类话题收束", "slots": ["{POSS}"], "source_section": "", "source_ref": "", "notes": "one's 按主语还原"},
-    {"id": "C19", "stable_key": "a faithful companion", "en": "a faithful companion", "cn": "忠实的伴侣", "pos": null, "function": "人物关系描写", "context": "人物关系描写", "slots": [], "source_section": "", "source_ref": "", "notes": ""},
-    {"id": "C20", "stable_key": "bring more wonder and fascination", "en": "bring more wonder and fascination", "cn": "带来更多惊奇与魅力", "pos": null, "function": "情感收束", "context": "情感收束", "slots": [], "source_section": "", "source_ref": "", "notes": ""},
-    {"id": "C21", "stable_key": "avoid shutting down their enthusiasm", "en": "avoid shutting down their enthusiasm", "cn": "避免扼杀他们的热情", "pos": null, "function": "先肯定·委婉表态", "context": "avoid 后接动名词；their 指前句对象", "slots": [], "source_section": "七选五", "source_ref": "七选五 [95]｜背诵版 [69]", "notes": "练习 01 空 2；their 照抄原句不还原"},
-    {"id": "C22", "stable_key": "warn {OBJ} against hidden online dangers", "en": "warn {OBJ} against hidden online dangers", "cn": "警告……防范隐藏的网络危险", "pos": null, "function": "措施二·风险提醒", "context": "宾语占位须按语境还原；against 不可漏", "slots": ["{OBJ}"], "source_section": "七选五", "source_ref": "七选五 [98]｜背诵版 [71]", "notes": "练习 01 空 6 还原为 ourselves"},
-    {"id": "C23", "stable_key": "would-be", "en": "would-be", "cn": "想要成名的，未来的", "pos": "[adj.] ", "function": "限定对象·高级定语", "context": "连字符不可省，后接名词", "slots": [], "source_section": "七选五", "source_ref": "七选五 [98]｜背诵版 [72]", "notes": "练习 01 空 7；单独一词也计 1 处命中"},
-    {"id": "C24", "stable_key": "be targeted by scams", "en": "be targeted by scams", "cn": "成为诈骗的目标", "pos": null, "function": "风险说明·被动语态", "context": "情态动词后 be 用原形", "slots": ["{BE}"], "source_section": "七选五", "source_ref": "七选五 [98]｜背诵版 [73]", "notes": "练习 01 空 8；勿写 target by"},
-    {"id": "C25", "stable_key": "build {POSS} voice without compromising {POSS} safety", "en": "build {POSS} voice without compromising {POSS} safety", "cn": "在不危及自身安全的前提下发出自己的声音", "pos": null, "function": "主题升华·结尾", "context": "without 后接动名词；物主代词按主语还原", "slots": ["{POSS}"],
-      "source_section": "七选五", "source_ref": "七选五 [99]｜背诵版 [75]", "notes": "练习 01 空 10 由 their → our"},
-    {"id": "C26", "stable_key": "long to become social media creators", "en": "long to become social media creators", "cn": "渴望成为社交媒体创作者", "pos": null, "function": "引出话题·描述现象", "context": "取自七选五原句；creators 为复数，属允许屈折变化", "slots": [], "source_section": "七选五", "source_ref": "七选五 [93]（原句提取，非背诵版独立词条）", "notes": "练习 01 空 1；背诵版仅收 social media creator 单数，故单列并注明来源"}
+    {
+      "id": "C01",
+      "stable_key": "draw on",
+      "en": "draw on",
+      "cn": "利用，借助",
+      "pos": null,
+      "function": "引出依据／经验",
+      "context": "draw on what we have learnt",
+      "slots": [],
+      "source_section": "B篇",
+      "source_ref": "B 篇 [23]",
+      "notes": "跨篇迁移到应用文中段作依据句"
+    },
+    {
+      "id": "C02",
+      "stable_key": "in turn",
+      "en": "in turn",
+      "cn": "反过来，转而；依次",
+      "pos": null,
+      "function": "承接因果",
+      "context": "..., which in turn ...",
+      "slots": [],
+      "source_section": "",
+      "source_ref": "",
+      "notes": ""
+    },
+    {
+      "id": "C03",
+      "stable_key": "to that end",
+      "en": "to that end",
+      "cn": "为此，为了达到那个目的",
+      "pos": null,
+      "function": "举措衔接",
+      "context": "提出举措前的衔接",
+      "slots": [],
+      "source_section": "七选五",
+      "source_ref": "七选五 [94]｜背诵版 [66]",
+      "notes": "句首须大写 To，后接逗号"
+    },
+    {
+      "id": "C04",
+      "stable_key": "up to now",
+      "en": "up to now",
+      "cn": "迄今为止",
+      "pos": null,
+      "function": "综述现状",
+      "context": "常配现在完成时",
+      "slots": [],
+      "source_section": "",
+      "source_ref": "",
+      "notes": ""
+    },
+    {
+      "id": "C05",
+      "stable_key": "at its heart be ...",
+      "en": "at its heart be ...",
+      "cn": "其核心是……",
+      "pos": null,
+      "function": "点明核心／主题句",
+      "context": "须按语境把 be 还原为 is／was",
+      "slots": [
+        "{BE}"
+      ],
+      "source_section": "",
+      "source_ref": "",
+      "notes": "真实审校案例：at its heart be → is"
+    },
+    {
+      "id": "C06",
+      "stable_key": "commit oneself to",
+      "en": "commit oneself to",
+      "cn": "致力于，投身于",
+      "pos": null,
+      "function": "表态",
+      "context": "to 为介词，后接名词／动名词",
+      "slots": [
+        "{ONESELF}"
+      ],
+      "source_section": "",
+      "source_ref": "",
+      "notes": ""
+    },
+    {
+      "id": "C07",
+      "stable_key": "far from successful",
+      "en": "far from successful",
+      "cn": "远非成功",
+      "pos": null,
+      "function": "委婉否定",
+      "context": "避免绝对化",
+      "slots": [],
+      "source_section": "",
+      "source_ref": "",
+      "notes": ""
+    },
+    {
+      "id": "C08",
+      "stable_key": "be far more than",
+      "en": "be far more than",
+      "cn": "远不止是，远远超过",
+      "pos": null,
+      "function": "递进评价",
+      "context": "be 可按语境还原或由句中已有 be 承担",
+      "slots": [
+        "{BE}"
+      ],
+      "source_section": "语法填空",
+      "source_ref": "语法填空 [106]",
+      "notes": "练习 01 空 9 由句中 are 承担 be，只填 far more than"
+    },
+    {
+      "id": "C09",
+      "stable_key": "rarely frictionless",
+      "en": "rarely frictionless",
+      "cn": "很少一帆风顺",
+      "pos": null,
+      "function": "承认局限",
+      "context": "增强辩证性",
+      "slots": [],
+      "source_section": "",
+      "source_ref": "",
+      "notes": ""
+    },
+    {
+      "id": "C10",
+      "stable_key": "raise fundamental ethical questions",
+      "en": "raise fundamental ethical questions",
+      "cn": "提出根本性的伦理问题",
+      "pos": null,
+      "function": "话题升华",
+      "context": "科技／社会话题",
+      "slots": [],
+      "source_section": "D篇",
+      "source_ref": "D 篇 [56]",
+      "notes": ""
+    },
+    {
+      "id": "C11",
+      "stable_key": "navigate the social world",
+      "en": "navigate the social world",
+      "cn": "应对社交世界，在社交场中进退自如",
+      "pos": null,
+      "function": "人际／成长描写",
+      "context": "人际／成长类话题",
+      "slots": [],
+      "source_section": "",
+      "source_ref": "",
+      "notes": ""
+    },
+    {
+      "id": "C12",
+      "stable_key": "deepen trust and personal growth",
+      "en": "deepen trust and personal growth",
+      "cn": "深化信任与个人成长",
+      "pos": null,
+      "function": "论证收益",
+      "context": "论证收益",
+      "slots": [],
+      "source_section": "",
+      "source_ref": "",
+      "notes": ""
+    },
+    {
+      "id": "C13",
+      "stable_key": "in tune with",
+      "en": "in tune with",
+      "cn": "与……协调一致，与……合拍",
+      "pos": null,
+      "function": "表达契合度",
+      "context": "后接名词性成分",
+      "slots": [
+        "..."
+      ],
+      "source_section": "",
+      "source_ref": "",
+      "notes": ""
+    },
+    {
+      "id": "C14",
+      "stable_key": "develop safe digital habits",
+      "en": "develop safe digital habits",
+      "cn": "养成安全的数字习惯",
+      "pos": null,
+      "function": "措施一·核心建议",
+      "context": "网络安全建议信",
+      "slots": [],
+      "source_section": "七选五",
+      "source_ref": "七选五 [97]｜背诵版 [70]",
+      "notes": "与建议句并列时动词用原形"
+    },
+    {
+      "id": "C15",
+      "stable_key": "protect ordinary people from being cheated",
+      "en": "protect ordinary people from being cheated",
+      "cn": "保护普通人免受欺骗",
+      "pos": null,
+      "function": "提出措施／倡议",
+      "context": "from 后接动名词被动式",
+      "slots": [],
+      "source_section": "",
+      "source_ref": "",
+      "notes": ""
+    },
+    {
+      "id": "C16",
+      "stable_key": "take shape",
+      "en": "take shape",
+      "cn": "（计划、想法等）形成，成形",
+      "pos": null,
+      "function": "情节推进",
+      "context": "情节推进",
+      "slots": [],
+      "source_section": "完形填空",
+      "source_ref": "",
+      "notes": ""
+    },
+    {
+      "id": "C17",
+      "stable_key": "force one's way upward",
+      "en": "force one's way upward",
+      "cn": "奋力向上生长",
+      "pos": null,
+      "function": "动作与意志描写",
+      "context": "动作与意志描写",
+      "slots": [
+        "{POSS}"
+      ],
+      "source_section": "完形填空",
+      "source_ref": "",
+      "notes": "one's 按主语还原"
+    },
+    {
+      "id": "C18",
+      "stable_key": "stay connected with one's cultural roots",
+      "en": "stay connected with one's cultural roots",
+      "cn": "与自己的文化根源保持联系",
+      "pos": null,
+      "function": "主题升华",
+      "context": "文化类话题收束",
+      "slots": [
+        "{POSS}"
+      ],
+      "source_section": "",
+      "source_ref": "",
+      "notes": "one's 按主语还原"
+    },
+    {
+      "id": "C19",
+      "stable_key": "a faithful companion",
+      "en": "a faithful companion",
+      "cn": "忠实的伴侣",
+      "pos": null,
+      "function": "人物关系描写",
+      "context": "人物关系描写",
+      "slots": [],
+      "source_section": "",
+      "source_ref": "",
+      "notes": ""
+    },
+    {
+      "id": "C20",
+      "stable_key": "bring more wonder and fascination",
+      "en": "bring more wonder and fascination",
+      "cn": "带来更多惊奇与魅力",
+      "pos": null,
+      "function": "情感收束",
+      "context": "情感收束",
+      "slots": [],
+      "source_section": "",
+      "source_ref": "",
+      "notes": ""
+    },
+    {
+      "id": "C21",
+      "stable_key": "avoid shutting down their enthusiasm",
+      "en": "avoid shutting down their enthusiasm",
+      "cn": "避免扼杀他们的热情",
+      "pos": null,
+      "function": "先肯定·委婉表态",
+      "context": "avoid 后接动名词；their 指前句对象",
+      "slots": [],
+      "source_section": "七选五",
+      "source_ref": "七选五 [95]｜背诵版 [69]",
+      "notes": "练习 01 空 2；their 照抄原句不还原"
+    },
+    {
+      "id": "C22",
+      "stable_key": "warn {OBJ} against hidden online dangers",
+      "en": "warn {OBJ} against hidden online dangers",
+      "cn": "警告……防范隐藏的网络危险",
+      "pos": null,
+      "function": "措施二·风险提醒",
+      "context": "宾语占位须按语境还原；against 不可漏",
+      "slots": [
+        "{OBJ}"
+      ],
+      "source_section": "七选五",
+      "source_ref": "七选五 [98]｜背诵版 [71]",
+      "notes": "练习 01 空 6 还原为 ourselves"
+    },
+    {
+      "id": "C23",
+      "stable_key": "would-be",
+      "en": "would-be",
+      "cn": "想要成名的，未来的",
+      "pos": "[adj.] ",
+      "function": "限定对象·高级定语",
+      "context": "连字符不可省，后接名词",
+      "slots": [],
+      "source_section": "七选五",
+      "source_ref": "七选五 [98]｜背诵版 [72]",
+      "notes": "练习 01 空 7；单独一词也计 1 处命中"
+    },
+    {
+      "id": "C24",
+      "stable_key": "be targeted by scams",
+      "en": "be targeted by scams",
+      "cn": "成为诈骗的目标",
+      "pos": null,
+      "function": "风险说明·被动语态",
+      "context": "情态动词后 be 用原形",
+      "slots": [
+        "{BE}"
+      ],
+      "source_section": "七选五",
+      "source_ref": "七选五 [98]｜背诵版 [73]",
+      "notes": "练习 01 空 8；勿写 target by"
+    },
+    {
+      "id": "C25",
+      "stable_key": "build {POSS} voice without compromising {POSS} safety",
+      "en": "build {POSS} voice without compromising {POSS} safety",
+      "cn": "在不危及自身安全的前提下发出自己的声音",
+      "pos": null,
+      "function": "主题升华·结尾",
+      "context": "without 后接动名词；物主代词按主语还原",
+      "slots": [
+        "{POSS}"
+      ],
+      "source_section": "七选五",
+      "source_ref": "七选五 [99]｜背诵版 [75]",
+      "notes": "练习 01 空 10 由 their → our"
+    },
+    {
+      "id": "C26",
+      "stable_key": "long to become social media creators",
+      "en": "long to become social media creators",
+      "cn": "渴望成为社交媒体创作者",
+      "pos": null,
+      "function": "引出话题·描述现象",
+      "context": "取自七选五原句；creators 为复数，属允许屈折变化",
+      "slots": [],
+      "source_section": "七选五",
+      "source_ref": "七选五 [93]（原句提取，非背诵版独立词条）",
+      "notes": "练习 01 空 1；背诵版仅收 social media creator 单数，故单列并注明来源"
+    }
   ],
   "practices": [
     {
       "id": "01",
       "title": "网络安全建议信",
       "spec_file": "practices/01_网络安全建议信.json",
-      "target_ids": ["C26", "C21", "C03", "C01", "C14", "C22", "C23", "C24", "C08", "C25"],
-      "cross_section_ids": ["C01", "C08"],
+      "target_ids": [
+        "C26",
+        "C21",
+        "C03",
+        "C01",
+        "C14",
+        "C22",
+        "C23",
+        "C24",
+        "C08",
+        "C25"
+      ],
+      "cross_section_ids": [
+        "C01",
+        "C08"
+      ],
       "data_status": "真实课堂材料（试卷与背诵版可核查）；学生表现数据尚未回收"
+    },
+    {
+      "id": "02",
+      "title": "AI时代的真实成长",
+      "spec_file": "practices/02_AI时代的真实成长.json",
+      "genre": "英文演讲稿（a speech）",
+      "target_ids": [
+        "C19",
+        "C09",
+        "C13",
+        "C11",
+        "C12",
+        "C02",
+        "C16",
+        "C10",
+        "C08",
+        "C20"
+      ],
+      "cross_section_ids": [
+        "C16",
+        "C08",
+        "C20",
+        "C19"
+      ],
+      "data_status": "真实课堂材料（试卷与背诵版可核查）；原创题情境为教学设计样例，不含虚构学生数据"
     }
   ]
 }
